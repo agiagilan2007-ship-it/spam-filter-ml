@@ -1,0 +1,52 @@
+# Configuration file for Spam Filter ML Project
+
+data:
+  raw_path: 'data/raw/emails.csv'
+  processed_path: 'data/processed/preprocessed_emails.csv'
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  lowercase: true
+  remove_punctuation: true
+  remove_stopwords: true
+  lemmatization: true
+  min_word_length: 3
+
+feature_extraction:
+  method: 'tfidf'  # Options: tfidf, word2vec, fasttext
+  max_features: 5000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.8
+
+model:
+  type: 'random_forest'  # Options: naive_bayes, logistic_regression, random_forest, svm, neural_network
+  hyperparameters:
+    n_estimators: 100
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+  random_state: 42
+
+training:
+  epochs: 50
+  batch_size: 32
+  validation_split: 0.2
+  early_stopping: true
+  patience: 5
+
+api:
+  host: '0.0.0.0'
+  port: 5000
+  debug: false
+  max_content_length: 16777216  # 16MB
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
+  cross_validation_folds: 5
